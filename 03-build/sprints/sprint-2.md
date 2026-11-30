@@ -25,7 +25,7 @@ Our definition of done: merged to `main`, deployed at the public URL, tested on 
 | 2 Journey completes there | Yes | Team runs on 24.11: two questions sent, answered and confirmed on the test patient | |
 | 3 North star event in Activity, from production | Yes | `patient_confirms_remote_resolution` from the live URL, `posthog-js` in the browser, seen by LM | |
 | 4 Counts reconcile | Yes | PostHog 3 = database 3 on 27.11, same 24–27.11 UTC window; [gate reconcile block](../analytics/event-schema.md#gate-reconcile-lab-7). Earlier check on 26.11: 2 = 2 after removing 4 pre-instrumentation test rows. | LM filled the block and saved the demo/localhost exclusions on 27.11; filtered confirmations = 0. Reviewed by JP on 27.11, as recorded in the gate reconcile block. |
-| 5 Dashboard, linked in README | Yes | [Public dashboard](https://eu.posthog.com/shared/wVkOOfkt-AVqHEnKUs6w1O7gshNQpg): north star trend, five journey step counts and weekly retention; internal filter on all three. Linked in README and rendered in a fresh, signed-out Chrome profile on 27.11. | GP review pending. |
+| 5 Dashboard, linked in README | Yes | [Public dashboard](https://eu.posthog.com/shared/wVkOOfkt-AVqHEnKUs6w1O7gshNQpg): north star trend, five journey step counts and weekly retention; internal filter on all three. Linked in README and rendered in a fresh, signed-out Chrome profile on 27.11. | Reviewed by GP. |
 
 ## Real hours before Lab 8
 
@@ -75,11 +75,11 @@ Our journey needs a doctor who answers, and we do not know the patients' own doc
 
 | Code name and role | Log or session they come from | How the link reaches them | Sent by, and by when | Opened? (fill in during the week) |
 |---|---|---|---|---|
-| Doctor-1, GP at the public polyclinic (answers) | Log 04 | Phone call, then his private doctor link by message | LM, 27.11 before 21:00 | |
-| Patient-2, heart patient, two-weekly ward checks | Log 02, test session 1 | WhatsApp message with his private link | JP, 27.11 before 21:00 | Yes; sent a question at 18:31 on 27.11 |
-| Patient-3, two-weekly ward checks | Referral via log 02, test session 3 | Message through Jumber's sister, then his link | JP, 27.11 before 21:00 | Yes; sent a question at 18:29 on 27.11 |
-| Patient-1, diabetic, monthly cardiologist | Log 03, test session 2 | In person, opening the link with him on his phone | GP, 28.11 | |
-| Patient-5, heart patient, monthly cardiologist | Log 10, test session 4 | Message with his private link | LM, 28.11 | |
+| Doctor-1, GP at the public polyclinic (answers) | Log 04 | Phone call, then his private doctor link by message | LM, 27.11 before 21:00 | Yes; answered both questions on 28.11 at 17:10 and 17:11 |
+| Patient-2, heart patient, two-weekly ward checks | Log 02, test session 1 | WhatsApp message with his private link | JP, 27.11 before 21:00 | Yes; sent a question at 18:31 on 27.11, read the answer and confirmed on 30.11 |
+| Patient-3, two-weekly ward checks | Referral via log 02, test session 3 | Message through Jumber's sister, then his link | JP, 27.11 before 21:00 | Yes; sent a question at 18:29 on 27.11, read the answer and confirmed on 30.11 |
+| Patient-1, diabetic, monthly cardiologist | Log 03, test session 2 | In person, opening the link with him on his phone | GP, 28.11 | Yes; sent a question at 12:18 on 30.11 |
+| Patient-5, heart patient, monthly cardiologist | Log 10, test session 4 | Message with his private link | LM, 28.11 | Yes; sent a question at 12:19 on 30.11 |
 
 **What we tell them:** Patients: "This is the link we showed you, now working. If something changes between your visits this week, write it here; a GP helping our student project answers on the same link. He is not your own doctor and it is not for emergencies (call 112). We count whether questions get answered and whether that saved you a trip, never your name or what you wrote." Doctor-1: "This is your private link. When a question arrives, answer it there in one message. We count answers and how long they took, never names or text."
 
@@ -94,6 +94,8 @@ Written in the lab, before the week starts. Never edited afterwards; Lab 8 reads
 **Mid-week look:** GP opens the dashboard on 27.11 from 18:00 to 20:00 (planned for 21:00 to 23:00, moved because GP realized this morning that he is not available then), right after the first field-week links went out, and writes one line here: what the counts are and one thing we change because of them, or nothing.
 
 27.11, 18:46: 3 people have links (Doctor-1, Patient-2, Patient-3); Patient-2 and Patient-3 each sent a question (18:31, 18:29); 0 answered by Doctor-1 yet. Change: Luka reminded Doctor-1 that two questions are waiting on his link.
+
+30.11, 12:54: 4 real questions sent; Doctor-1 answered the first two in about 22 h 40 min; Patient-2 and Patient-3 read their answers and tapped "This solved it" (2 real confirmations, checked with the patients); Patient-1's and Patient-5's questions are waiting for Doctor-1.
 
 ## The DECISIONS.md line
 
