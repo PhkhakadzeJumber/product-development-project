@@ -59,7 +59,7 @@ Trends on `patient_confirms_remote_resolution`; the journey steps as step counts
 | Journey step counts | OtbmLgjU | Side-by-side totals in order: open doctor link 16, send question 2, doctor answers 0, read answer 0, confirm resolution 0. Counts, not a cross-person funnel or conversion rates. |
 | Retention | 99ZweUJR | First `patient_confirms_remote_resolution`, then the same event in later weeks; four weekly intervals. No non-demo cohort yet, so empty retention is expected. Uses browser/device identity, not cross-device patient identity. |
 
-**Submission still to do:** post the live product URL and public dashboard link in the lab group's Teams channel. Not posted from this session.
+**Submission:** the live product URL and public dashboard link are posted in the lab group's Teams channel.
 
 ### F1 · Field-week links · owner JP · reviewer LM · 2 h
 
@@ -99,4 +99,4 @@ Written in the lab, before the week starts. Never edited afterwards; Lab 8 reads
 
 ## The DECISIONS.md line
 
-[Gate passed on 27.11.2026](../../DECISIONS.md?plain=1#L95): all five rungs reached; the previous gate-open line remains in DECISIONS.md. Teams link submission is still pending.
+[Gate passed on 27.11.2026](../../DECISIONS.md?plain=1#L95): all five rungs reached; the previous gate-open line remains in DECISIONS.md. The live URL and dashboard link are posted in the lab group's Teams channel.
