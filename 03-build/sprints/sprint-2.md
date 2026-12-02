@@ -97,6 +97,8 @@ Written in the lab, before the week starts. Never edited afterwards; Lab 8 reads
 
 30.11, 12:54: 4 real questions sent; Doctor-1 answered the first two in about 22 h 40 min; Patient-2 and Patient-3 read their answers and tapped "This solved it" (2 real confirmations, checked with the patients); Patient-1's and Patient-5's questions are waiting for Doctor-1.
 
+02.12, 20:37: Doctor-1 has not answered Patient-1's and Patient-5's questions (sent on 30.11 at 12:18 and 12:19); both passed 24 hours on 01.12, so the "we are wrong if" happened. Totals: 4 real questions sent, 2 answered (both in about 22 h 40 min), 2 read and confirmed. The slow step is the doctor, not the patients. Why, in Doctor-1's words to JP: after answering the first two he had no time, and nothing notified him when the new questions arrived.
+
 ## The DECISIONS.md line
 
 [Gate passed on 27.11.2026](../../DECISIONS.md?plain=1#L95): all five rungs reached; the previous gate-open line remains in DECISIONS.md. The live URL and dashboard link are posted in the lab group's Teams channel.
