@@ -23,7 +23,7 @@ Your metric is only as good as your instrumentation. Every row here becomes one 
 | Activation (precursor) | patient_sends_question | patient | patient_id, doctor_id, question_id, char_count (never the text) | JP | yes |
 | Activation (precursor) | doctor_answers_question | doctor | doctor_id, patient_id, question_id, minutes_since_question | JP | yes |
 | Activation (precursor) | patient_views_answer | patient | patient_id, doctor_id, question_id, minutes_since_answer | JP | yes |
-| Activation (failure path) | patient_reports_not_resolved | patient | patient_id, doctor_id, question_id, reason (book_visit, medicine, other), days_since_request | BS | no (built, not yet walked on production) |
+| Activation (failure path) | patient_reports_not_resolved | patient | patient_id, doctor_id, question_id, reason (book_visit, medicine, other), days_since_request | BS | yes |
 
 Referral and Revenue are empty on purpose. There is nothing to refer and nothing to pay for before Week 12.
 
