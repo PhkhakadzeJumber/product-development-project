@@ -204,6 +204,14 @@ export default function ConfirmResolutionButton({
   }
 
   if (variant === "frame") {
+    if (notResolvedReason) {
+      return (
+        <div className="sticky bottom-[82px] -mx-5 border-t border-slate-200 bg-white px-5 py-3">
+          <NotResolvedBlock />
+        </div>
+      );
+    }
+
     return (
       <div className="sticky bottom-[82px] -mx-5 border-t border-slate-200 bg-white px-5 py-3">
         <p className="mb-2 text-[15px] font-semibold text-slate-900">Did this answer solve it?</p>
@@ -219,6 +227,10 @@ export default function ConfirmResolutionButton({
         <NotResolvedBlock />
       </div>
     );
+  }
+
+  if (notResolvedReason) {
+    return <NotResolvedBlock />;
   }
 
   return (
