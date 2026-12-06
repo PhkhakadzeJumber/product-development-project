@@ -17,6 +17,7 @@ type Question = {
   answered_at: string | null;
   patient_confirmed_at: string | null;
   patient_viewed_at: string | null;
+  not_resolved_reason: string | null;
 };
 
 // S2 · Gela opens his link and finds his doctor (Figma frame "MVP 1 · Your doctor").
@@ -44,7 +45,7 @@ export default async function PatientHome({
   const source = src && SOURCES.includes(src) ? src : "other";
 
   const questions = (await sql`
-    select id::text as id, body, created_at, answer, answered_at, patient_confirmed_at, patient_viewed_at
+    select id::text as id, body, created_at, answer, answered_at, patient_confirmed_at, patient_viewed_at, not_resolved_reason
     from questions
     where patient_id = ${row.patient_id}
     order by created_at desc, id desc`) as Question[];
@@ -138,7 +139,11 @@ export default async function PatientHome({
                     {question.patient_confirmed_at ? "View answer" : "Read answer"} →
                   </Link>
                   {!question.patient_confirmed_at && (
-                    <ConfirmResolutionButton token={token} questionId={question.id} />
+                    <ConfirmResolutionButton
+                      token={token}
+                      questionId={question.id}
+                      initialNotResolvedReason={question.not_resolved_reason}
+                    />
                   )}
                 </div>
               ) : (

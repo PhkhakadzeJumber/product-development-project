@@ -51,7 +51,7 @@ export default async function AnswerPage({
 
   const [row] = await sql`
     select p.first_name, d.display_name as doctor_name, d.specialty,
-      q.body, q.answer, q.created_at, q.answered_at, q.patient_confirmed_at, q.patient_viewed_at
+      q.body, q.answer, q.created_at, q.answered_at, q.patient_confirmed_at, q.patient_viewed_at, q.not_resolved_reason
     from patients p
     join doctors d on d.id = p.doctor_id
     join questions q on q.patient_id = p.id and q.id::text = ${questionId}
@@ -140,6 +140,7 @@ export default async function AnswerPage({
             patientFirstName={row.first_name}
             doctorShortName={doctorShortName(row.doctor_name)}
             initiallyResolved={confirmed}
+            initialNotResolvedReason={row.not_resolved_reason}
           />
         </div>
       )}

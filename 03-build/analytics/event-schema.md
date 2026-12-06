@@ -23,6 +23,7 @@ Your metric is only as good as your instrumentation. Every row here becomes one 
 | Activation (precursor) | patient_sends_question | patient | patient_id, doctor_id, question_id, char_count (never the text) | JP | yes |
 | Activation (precursor) | doctor_answers_question | doctor | doctor_id, patient_id, question_id, minutes_since_question | JP | yes |
 | Activation (precursor) | patient_views_answer | patient | patient_id, doctor_id, question_id, minutes_since_answer | JP | yes |
+| Activation (failure path) | patient_reports_not_resolved | patient | patient_id, doctor_id, question_id, reason (book_visit, medicine, other), days_since_request | BS | no (built, not yet walked on production) |
 
 Referral and Revenue are empty on purpose. There is nothing to refer and nothing to pay for before Week 12.
 
@@ -37,7 +38,7 @@ Referral and Revenue are empty on purpose. There is nothing to refer and nothing
 - `patient_id` on every patient-facing event. Staff-only schedule events carry `receptionist_id`, `doctor_id` and `slot_id` instead. It is an id our app made up. No names, phone numbers, allergies, or message text anywhere in analytics — the question feature records `thread_id` and character counts, never the text, and a sugar reading like 3.4 is clinical data, not analytics.
 - The patient's brief description of the visit reason never goes into analytics; events carry only `has_description` (true/false) and `visit_type`.
 - The north star event is fired by the patient, because the patient receives the value and the prototype plan's riskiest assumption ("book independently, without help") is about the patient.
-- `patient_views_doctor_slots`, first-booking confirm and the failure-path event stay in the plan, not the schema: when confirms are low we will add them to see whether demand or the booking flow is the problem.
+- `patient_views_doctor_slots` and first-booking confirm stay in the plan, not the schema. The failure-path event, patient_reports_not_resolved, was added in Week 8 because confirms were low: 2 of 4 answered patients read the answer and did not confirm, and the page had no way to say why.
 
 ## Reconcile plan
 
