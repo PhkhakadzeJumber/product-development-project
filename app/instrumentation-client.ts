@@ -14,6 +14,7 @@ const eventProperties: Record<string, readonly string[]> = {
     "days_since_request",
     "is_first_resolution_for_patient",
   ],
+  patient_reports_not_resolved: ["patient_id", "doctor_id", "question_id", "reason", "days_since_request"],
 };
 
 const sdkProperties = [

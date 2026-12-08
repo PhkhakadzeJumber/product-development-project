@@ -21,7 +21,7 @@ export async function POST(request: Request) {
         set patient_confirmed_at = statement_timestamp()
         from patients p
         where p.token = ${token} and q.patient_id = p.id and q.id::text = ${questionId}
-          and q.answer is not null and q.patient_confirmed_at is null
+          and q.answer is not null and q.patient_confirmed_at is null and q.patient_not_resolved_at is null
         returning q.id, q.patient_id, q.doctor_id, q.created_at
       )
       select n.id::text as question_id, n.patient_id::text as patient_id,
@@ -40,15 +40,18 @@ export async function POST(request: Request) {
 
   if (!question) {
     const [existing] = await sql`
-      select answer, patient_confirmed_at from questions
+      select answer, patient_confirmed_at, patient_not_resolved_at from questions
       where id::text = ${questionId} and patient_id = ${patient.id}`;
     if (!existing) {
       return NextResponse.json({ error: "not_found" }, { status: 404 });
     }
-    return NextResponse.json(
-      { error: existing.answer ? "already_confirmed" : "not_answered" },
-      { status: 409 },
-    );
+    if (!existing.answer) {
+      return NextResponse.json({ error: "not_answered" }, { status: 409 });
+    }
+    if (existing.patient_confirmed_at) {
+      return NextResponse.json({ error: "already_confirmed" }, { status: 409 });
+    }
+    return NextResponse.json({ error: "already_reported" }, { status: 409 });
   }
 
   return NextResponse.json({
