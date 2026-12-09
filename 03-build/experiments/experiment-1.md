@@ -29,6 +29,7 @@ One line each day it runs: what happened, any case that did not follow the plan.
 
 - 07.12: no new questions and no "This didn't solve it" taps. In the evening GP asked Patient-6 which days suit him, booked him a visit with Doctor-2 by phone for 08.12 at 13:00, and sent him the time. LM booked Patient-7 a visit by phone for 08.12 at 14:00. Not as planned, in two ways: Doctor-2's patients are GP's, but GP was busy until late and did not want to contact Patient-7 that late, so asked LM to do it; and Doctor-2's answer to Patient-7 did not say to come in; Patient-7 had told JP on 05.12 that the trip is still needed for the doctor and the medicine.
 - 08.12: Patient-6's visit at 13:00, Patient-7's at 14:00. No new questions and no "This didn't solve it" taps. On 09.12 GP asks Patient-6, and LM asks Patient-7, whether they had to call or go to the clinic just to book.
+- 09.12: both said no: neither had to call or go to the clinic to book; both went to their visit already booked, without waiting or confusion. Asked by JP by message, not by GP and LM as planned. So far 2 of 2 booked patients spared the call or trip, on 2 bookings (at least 4 needed). No new questions and no "This didn't solve it" taps.
 
 ## Result (filled in when it ends, not before)
 
