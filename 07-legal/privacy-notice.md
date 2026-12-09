@@ -20,7 +20,7 @@ Draft written before Lab 9 from our Neon tables (`doctors`, `patients`, `questio
 
 ## The consent line
 
-"Your question goes only to your doctor. MediBook is a student project; ask us and we delete what you wrote." On the patient's question page, under the "Send to [doctor]" button. Screenshot or link: [after Beka puts it live]
+"Your question goes only to your doctor. MediBook is a student project; ask us and we delete what you wrote." On the patient's question page, under the "Send to [doctor]" button. Screenshot or link: [commit b34a24d](https://github.com/PhkhakadzeJumber/product-development-project/commit/b34a24d), live on the question page since 09.12; checked on production on a phone by JP.
 
 ## What we checked
 
