@@ -137,6 +137,10 @@ export default function QuestionForm({ token, doctorName }: { token: string; doc
       >
         {sending ? "Sending…" : `Send to ${doctorName}`}
       </button>
+
+      <p className="text-center text-xs text-slate-500">
+        Your question goes only to your doctor. MediBook is a student project; ask us and we delete what you wrote.
+      </p>
     </div>
   );
 }
