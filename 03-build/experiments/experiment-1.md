@@ -37,6 +37,12 @@ One line each day it runs: what happened, any case that did not follow the plan.
 
 ## Result (filled in when it ends, not before)
 
-**The metric:** [number, on how many cases] · **Which threshold it met:** [success, failure, or too few cases]
+**The metric:** 4 of 4 booked patients made no call or trip just to book, on 4 bookings (Patient-6, Patient-7, Patient-8, Patient-9), each asked two days after the booking · **Which threshold it met:** success (at least 3 of 4, across at least 4 bookings)
 
-**What we did, per the decision rule:** [...] and the `DECISIONS.md` line that records it.
+**Read beside it:** `patient_reports_not_resolved` fired twice from real patients during the run (Patient-8 and Patient-9, 10.12), both with the reason `book_visit`: every time a real patient said the answer did not save the trip, the reason was booking.
+
+**What did not follow the plan, and how we counted it:** (1) Patient-7's booking was not triggered as the change says: Doctor-2's answer did not say to come in; it rested on what Patient-7 told JP on 05.12 (run log, 07.12). Counting only bookings that met the trigger gives 3 of 3 on 3 bookings, which is too few cases. We count Patient-7, because the thresholds count booked patients and whether they were spared, and Patient-7 was booked and spared; the team agreed this on 12.12. (2) The bookings were made by LM (Patient-7) and JP (Patient-8, Patient-9), not only GP, and JP asked all four the two-day question, including Patient-6 and Patient-7, whom GP and LM had booked. (3) A consent line was added under the Send button on 09.12, text only. (4) We stopped on 12.12, one day before the planned end: the threshold was already met, and there had been no new questions since 10.12.
+
+**What we did, per the decision rule:** booking comes back from the cut list as the step after an answer that says "come in", built in Sprint 3. Recorded in `DECISIONS.md`:
+
+`Wk9 · Experiment 1 result: booking by hand spared 4 of 4 booked patients the call or trip just to book, on 4 bookings (strictly 3 of 3, since Patient-7 was booked outside the trigger), and both real "This didn't solve it" taps gave the reason book_visit; per the decision rule, booking comes back from the cut list as the step after an answer that says "come in", built in Sprint 3 · evidence: 03-build/experiments/experiment-1.md · owner: JP`
