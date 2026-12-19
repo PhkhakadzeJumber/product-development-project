@@ -26,7 +26,7 @@ Your metric is only as good as your instrumentation. Every row here becomes one 
 | Activation (failure path) | patient_reports_not_resolved | patient | patient_id, doctor_id, question_id, reason (book_visit, medicine, other), days_since_request | BS | yes |
 | Activation (failure path, next step) | patient_requests_visit | patient | patient_id, doctor_id, question_id, source (doctor_tick, not_resolved, another_time), days_since_answer, days_offered, times_of_day (list of morning, afternoon, evening; empty = any time) | JP | yes |
 | Activation (failure path, next step) | doctor_books_visit | doctor link (the doctor, or the teammate who set up the patient's link, while the clinic has no login) | doctor_id, patient_id, question_id, hours_since_request | LM | yes |
-| Activation (failure path, next step) | patient_views_booked_visit | patient | patient_id, doctor_id, question_id, days_until_visit | LM | no (Sprint 3, B2) |
+| Activation (failure path, next step) | patient_views_booked_visit | patient | patient_id, doctor_id, question_id, days_until_visit | LM | yes |
 
 Referral and Revenue are empty on purpose. There is nothing to refer and nothing to pay for before Week 12.
 
