@@ -44,7 +44,8 @@ export async function POST(request: Request) {
       visit_days = ${sortedDays}::date[],
       visit_times_of_day = ${windows as string[]}::text[],
       visit_at = null,
-      visit_booked_at = null
+      visit_booked_at = null,
+      visit_viewed_at = null
     from patients p
     where p.token = ${token} and q.patient_id = p.id and q.id::text = ${questionId}
       and q.answer is not null and q.patient_confirmed_at is null
