@@ -67,7 +67,7 @@ The three new events and the new properties (`needs_visit`, and `used_draft` if 
 
 **Checks 19.12 (GP):** allowlist has `patient_requests_visit` with all 7 properties and `doctor_answers_question` with `needs_visit`; `07-legal/privacy-notice.md` lists all 8 visit columns and every Sprint 3 event property.
 
-**Dashboard tile 19.12 (GP):** `B3 · visit request → booked → viewed (weekly step counts)` on the MediBook north star dashboard (1158122), insight 8413647: the three events per week as step counts, internal filter on; the two B2 events stay empty until B2 is live.
+**Dashboard tile 19.12 (GP):** `B3 · visit request → booked → viewed (weekly step counts)` on the MediBook north star dashboard (1158122), insight 8413647: the three events per week as step counts, internal filter on; B2 events seen in Activity on 19.12.
 
 ### E1 · Eval run 2 of prompt-v1 · owner JP · reviewer GP · 3 h
 
