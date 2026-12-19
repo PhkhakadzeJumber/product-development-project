@@ -20,6 +20,12 @@ export function timeAgo(value: string | Date, now: Date = new Date()) {
   return days === 1 ? "Yesterday" : `${days} days ago`;
 }
 
+// "Dr. Nino Demo" -> "Dr. Demo", as on the Figma banners.
+export function doctorShortName(name: string) {
+  const surname = name.trim().split(/\s+/).pop() ?? name;
+  return `Dr. ${surname}`;
+}
+
 export function clockTime(value: string | Date) {
   return new Date(value).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tbilisi" });
 }

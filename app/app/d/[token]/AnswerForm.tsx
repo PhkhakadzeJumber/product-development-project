@@ -17,6 +17,7 @@ export default function AnswerForm({
 }) {
   const router = useRouter();
   const [text, setText] = useState("");
+  const [needsVisit, setNeedsVisit] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
@@ -30,7 +31,7 @@ export default function AnswerForm({
     const res = await fetch("/api/answers", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token, question_id: questionId, answer: trimmed }),
+      body: JSON.stringify({ token, question_id: questionId, answer: trimmed, needs_visit: needsVisit }),
     }).catch(() => null);
 
     if (!res || !res.ok) {
@@ -53,6 +54,7 @@ export default function AnswerForm({
       patient_id: data.patient_id,
       question_id: data.question_id,
       minutes_since_question: data.minutes_since_question,
+      needs_visit: data.needs_visit,
     });
   }
 
@@ -74,6 +76,26 @@ export default function AnswerForm({
           </p>
         </div>
       </div>
+
+      {/* Sprint 3 · B1: the doctor says the patient needs to come in; the app never guesses it from the text. */}
+      <label
+        className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 ${
+          needsVisit ? "border-brand bg-brand-tint" : "border-slate-200 bg-white"
+        }`}
+      >
+        <input
+          type="checkbox"
+          checked={needsVisit}
+          onChange={(event) => setNeedsVisit(event.target.checked)}
+          className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--color-brand)]"
+        />
+        <span>
+          <span className="block text-sm font-semibold text-brand-dark">Ask {patientName} to come in</span>
+          <span className="block text-xs text-slate-600">
+            They pick the days and hours that suit them on their link, and the visit is booked for them.
+          </span>
+        </span>
+      </label>
 
       {error && <p className="text-sm text-red-600">{error}</p>}
 

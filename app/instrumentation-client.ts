@@ -1,11 +1,11 @@
 import posthog from "posthog-js";
 
-// Sprint 1 properties from 03-build/analytics/event-schema.md.
+// Properties from 03-build/analytics/event-schema.md (Sprint 1, plus Sprint 3 additions).
 const eventProperties: Record<string, readonly string[]> = {
   $pageview: [],
   patient_opens_doctor_list: ["patient_id", "source"],
   patient_sends_question: ["patient_id", "doctor_id", "question_id", "char_count"],
-  doctor_answers_question: ["doctor_id", "patient_id", "question_id", "minutes_since_question"],
+  doctor_answers_question: ["doctor_id", "patient_id", "question_id", "minutes_since_question", "needs_visit"],
   patient_views_answer: ["patient_id", "doctor_id", "question_id", "minutes_since_answer"],
   patient_confirms_remote_resolution: [
     "patient_id",
@@ -15,6 +15,15 @@ const eventProperties: Record<string, readonly string[]> = {
     "is_first_resolution_for_patient",
   ],
   patient_reports_not_resolved: ["patient_id", "doctor_id", "question_id", "reason", "days_since_request"],
+  patient_requests_visit: [
+    "patient_id",
+    "doctor_id",
+    "question_id",
+    "source",
+    "days_since_answer",
+    "days_offered",
+    "times_of_day",
+  ],
 };
 
 const sdkProperties = [
@@ -26,6 +35,7 @@ function analyticsPath(pathname: string) {
   if (pathname === "/") return "/";
   if (/^\/p\/[^/]+\/ask\/?$/.test(pathname)) return "/p/[token]/ask";
   if (/^\/p\/[^/]+\/questions\/[^/]+\/?$/.test(pathname)) return "/p/[token]/questions/[questionId]";
+  if (/^\/p\/[^/]+\/questions\/[^/]+\/visit\/?$/.test(pathname)) return "/p/[token]/questions/[questionId]/visit";
   if (/^\/p\/[^/]+\/?$/.test(pathname)) return "/p/[token]";
   if (/^\/d\/[^/]+\/?$/.test(pathname)) return "/d/[token]";
   return "/other";

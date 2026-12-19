@@ -12,6 +12,7 @@ type Question = {
   answer: string | null;
   answered_at: string | null;
   patient_confirmed_at: string | null;
+  needs_visit: boolean;
   first_name: string;
 };
 
@@ -62,7 +63,7 @@ export default async function DoctorPage({
 
   // Only this doctor's questions: another doctor's token never reaches them.
   const questions = (await sql`
-    select q.id::text as id, q.body, q.created_at, q.answer, q.answered_at, q.patient_confirmed_at, p.first_name
+    select q.id::text as id, q.body, q.created_at, q.answer, q.answered_at, q.patient_confirmed_at, q.needs_visit, p.first_name
     from questions q
     join patients p on p.id = q.patient_id
     where q.doctor_id = ${doctor.id}
@@ -167,6 +168,11 @@ export default async function DoctorPage({
                       {selected.answer}
                     </p>
                   </div>
+                  {selected.needs_visit && (
+                    <p className="text-sm font-semibold text-brand-dark">
+                      ✓ You asked {selected.first_name} to come in.
+                    </p>
+                  )}
                   {sent === "1" && (
                     <p className="rounded-xl border border-brand-soft bg-brand-tint p-3 font-semibold text-brand-dark">
                       ✓ Answer sent. {selected.first_name} will see it when they open their link.

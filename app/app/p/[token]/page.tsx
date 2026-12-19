@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { sql } from "@/lib/db";
-import { clockTime, initials, timeAgo } from "@/lib/format";
+import { clockTime, doctorShortName, initials, timeAgo } from "@/lib/format";
+import { daysLabel, isoDays, windowsLabel } from "@/lib/visits";
 import OpensDoctorListEvent from "./OpensDoctorListEvent";
 import ConfirmResolutionButton from "./ConfirmResolutionButton";
 import ViewedAnswersEvent from "./ViewedAnswersEvent";
@@ -18,6 +19,11 @@ type Question = {
   patient_confirmed_at: string | null;
   patient_viewed_at: string | null;
   not_resolved_reason: string | null;
+  needs_visit: boolean;
+  visit_requested_at: string | null;
+  visit_days: unknown;
+  visit_times_of_day: string[] | null;
+  visit_at: string | null;
 };
 
 // S2 · Gela opens his link and finds his doctor (Figma frame "MVP 1 · Your doctor").
@@ -45,7 +51,8 @@ export default async function PatientHome({
   const source = src && SOURCES.includes(src) ? src : "other";
 
   const questions = (await sql`
-    select id::text as id, body, created_at, answer, answered_at, patient_confirmed_at, patient_viewed_at, not_resolved_reason
+    select id::text as id, body, created_at, answer, answered_at, patient_confirmed_at, patient_viewed_at, not_resolved_reason,
+      needs_visit, visit_requested_at, visit_days::text[] as visit_days, visit_times_of_day, visit_at
     from questions
     where patient_id = ${row.patient_id}
     order by created_at desc, id desc`) as Question[];
@@ -138,12 +145,24 @@ export default async function PatientHome({
                   >
                     {question.patient_confirmed_at ? "View answer" : "Read answer"} →
                   </Link>
-                  {!question.patient_confirmed_at && (
-                    <ConfirmResolutionButton
-                      token={token}
-                      questionId={question.id}
-                      initialNotResolvedReason={question.not_resolved_reason}
-                    />
+                  {/* Sprint 3 · B1: same choices as the full answer page. */}
+                  {question.visit_requested_at && !question.visit_at ? (
+                    <p className="rounded-xl border border-brand-soft bg-white p-3 text-sm font-semibold text-brand-dark">
+                      ✓ Visit requested — {daysLabel(isoDays(question.visit_days))} ·{" "}
+                      {windowsLabel(question.visit_times_of_day ?? [])}
+                      <span className="mt-0.5 block text-xs font-normal">Your visit time appears here within a day.</span>
+                    </p>
+                  ) : (
+                    !question.patient_confirmed_at && (
+                      <ConfirmResolutionButton
+                        token={token}
+                        questionId={question.id}
+                        doctorShortName={doctorShortName(doctorName)}
+                        initialNotResolvedReason={question.not_resolved_reason}
+                        needsVisit={question.needs_visit}
+                        visitRequested={Boolean(question.visit_requested_at)}
+                      />
+                    )
                   )}
                 </div>
               ) : (

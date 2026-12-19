@@ -9,6 +9,8 @@ export async function POST(request: Request) {
   const token = typeof payload?.token === "string" ? payload.token : "";
   const questionId = payload?.question_id != null ? String(payload.question_id) : "";
   const answer = typeof payload?.answer === "string" ? payload.answer.trim() : "";
+  // Sprint 3 · B1: only an explicit true counts as "come in".
+  const needsVisit = payload?.needs_visit === true;
 
   if (!answer) {
     return NextResponse.json({ error: "empty" }, { status: 400 });
@@ -25,9 +27,9 @@ export async function POST(request: Request) {
   // Only the doctor's own question, and only while it has no answer: a second send changes nothing.
   const [question] = await sql`
     update questions
-    set answer = ${answer}, answered_at = now()
+    set answer = ${answer}, answered_at = now(), needs_visit = ${needsVisit}
     where id::text = ${questionId} and doctor_id = ${doctor.id} and answer is null
-    returning id, patient_id, doctor_id,
+    returning id, patient_id, doctor_id, needs_visit,
       floor(extract(epoch from answered_at - created_at) / 60)::int as minutes_since_question`;
 
   if (!question) {
@@ -43,6 +45,7 @@ export async function POST(request: Request) {
     patient_id: question.patient_id,
     doctor_id: question.doctor_id,
     minutes_since_question: question.minutes_since_question,
+    needs_visit: question.needs_visit,
   });
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import posthog from "posthog-js";
 import { useState } from "react";
 
@@ -11,6 +12,17 @@ const REASONS = [
 
 type Reason = (typeof REASONS)[number]["value"];
 
+function AskForVisitLink({ href }: { href: string }) {
+  return (
+    <Link
+      href={href}
+      className="flex h-[43px] w-full items-center justify-center rounded-[10px] bg-brand text-[15px] font-semibold text-white"
+    >
+      Ask for a visit
+    </Link>
+  );
+}
+
 // S1 · Gela confirms the answer settled it. The event is captured in this tap
 // handler only after the server returns OK, never on render.
 export default function ConfirmResolutionButton({
@@ -21,6 +33,8 @@ export default function ConfirmResolutionButton({
   doctorShortName = "your doctor",
   initiallyResolved = false,
   initialNotResolvedReason = null,
+  needsVisit = false,
+  visitRequested = false,
 }: {
   token: string;
   questionId: string;
@@ -29,6 +43,8 @@ export default function ConfirmResolutionButton({
   doctorShortName?: string;
   initiallyResolved?: boolean;
   initialNotResolvedReason?: string | null;
+  needsVisit?: boolean;
+  visitRequested?: boolean;
 }) {
   const [resolved, setResolved] = useState(initiallyResolved);
   const [sending, setSending] = useState(false);
@@ -126,10 +142,16 @@ export default function ConfirmResolutionButton({
     });
   }
 
+  // Sprint 3 · B1: the two ways into the visit request. The doctor's tick comes
+  // first; otherwise "I still need to book a visit" leads to the same picker.
+  const visitHref = `/p/${token}/questions/${questionId}/visit`;
+  const canAskForVisit = !visitRequested && (needsVisit || notResolvedReason === "book_visit");
+
   const notResolvedLabel =
     REASONS.find((r) => r.value === notResolvedReason)?.label ?? notResolvedReason;
 
-  function NotResolvedBlock() {
+  // A render helper, not a component, so React does not remount it on every render.
+  function renderNotResolvedBlock() {
     if (notResolvedReason) {
       return (
         <div className="mt-3 rounded-[10px] border border-slate-200 bg-white px-4 py-3">
@@ -138,6 +160,14 @@ export default function ConfirmResolutionButton({
           </p>
           {notResolvedLabel && (
             <p className="mt-0.5 text-[13px] text-slate-600">{notResolvedLabel}</p>
+          )}
+          {canAskForVisit && (
+            <div className="mt-3">
+              <p className="mb-2 text-[13px] text-slate-600">
+                Pick the days and hours that suit you, and the visit is booked for you.
+              </p>
+              <AskForVisitLink href={visitHref} />
+            </div>
           )}
         </div>
       );
@@ -207,7 +237,31 @@ export default function ConfirmResolutionButton({
     if (notResolvedReason) {
       return (
         <div className="sticky bottom-[82px] -mx-5 border-t border-slate-200 bg-white px-5 py-3">
-          <NotResolvedBlock />
+          {renderNotResolvedBlock()}
+        </div>
+      );
+    }
+
+    // The doctor ticked "come in": asking for a visit is the main action.
+    if (needsVisit && canAskForVisit) {
+      return (
+        <div className="sticky bottom-[82px] -mx-5 border-t border-slate-200 bg-white px-5 py-3">
+          <p className="mb-2 text-center text-[15px] font-semibold text-slate-900">
+            {doctorShortName} asks you to come in
+          </p>
+          <AskForVisitLink href={visitHref} />
+          {/* Once the patient said it did not solve it, the server refuses a confirm, so do not offer one. */}
+          {!notResolvedReason && (
+            <button
+              type="button"
+              onClick={confirm}
+              disabled={sending}
+              className="mt-2 h-[43px] w-full rounded-[10px] border border-slate-300 bg-white text-[15px] font-semibold text-slate-800 disabled:text-slate-400"
+            >
+              {sending ? "Confirming…" : "This solved it, no trip needed"}
+            </button>
+          )}
+          {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
         </div>
       );
     }
@@ -224,13 +278,34 @@ export default function ConfirmResolutionButton({
           {sending ? "Confirming…" : "This solved it, no trip needed"}
         </button>
         {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
-        <NotResolvedBlock />
+        {renderNotResolvedBlock()}
+      </div>
+    );
+  }
+
+  // Card on the home page ("My questions"): the doctor's "come in" tick changes the choices here too.
+  if (needsVisit && canAskForVisit) {
+    return (
+      <div className="flex flex-col gap-1.5">
+        <p className="text-sm font-semibold text-brand-dark">{doctorShortName} asks you to come in</p>
+        <AskForVisitLink href={visitHref} />
+        {!notResolvedReason && (
+          <button
+            type="button"
+            onClick={confirm}
+            disabled={sending}
+            className="rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-800 disabled:text-slate-400"
+          >
+            {sending ? "Confirming…" : "This solved it, no trip needed"}
+          </button>
+        )}
+        {error && <p className="text-xs text-red-600">{error}</p>}
       </div>
     );
   }
 
   if (notResolvedReason) {
-    return <NotResolvedBlock />;
+    return renderNotResolvedBlock();
   }
 
   return (
@@ -244,7 +319,7 @@ export default function ConfirmResolutionButton({
         {sending ? "Confirming…" : "This solved it, no trip needed"}
       </button>
       {error && <p className="text-xs text-red-600">{error}</p>}
-      <NotResolvedBlock />
+      {renderNotResolvedBlock()}
     </div>
   );
 }
