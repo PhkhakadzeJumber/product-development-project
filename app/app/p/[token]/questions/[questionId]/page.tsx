@@ -4,6 +4,8 @@ import { doctorShortName, initials } from "@/lib/format";
 import { daysLabel, isoDays, windowsLabel } from "@/lib/visits";
 import ConfirmResolutionButton from "../../ConfirmResolutionButton";
 import ViewedAnswersEvent from "../../ViewedAnswersEvent";
+import ViewedVisitEvent from "../../ViewedVisitEvent";
+import YourVisit from "../../YourVisit";
 
 export const dynamic = "force-dynamic";
 
@@ -47,7 +49,7 @@ export default async function AnswerPage({
   const [row] = await sql`
     select p.first_name, d.display_name as doctor_name, d.specialty,
       q.body, q.answer, q.created_at, q.answered_at, q.patient_confirmed_at, q.patient_viewed_at, q.not_resolved_reason,
-      q.needs_visit, q.visit_requested_at, q.visit_days::text[] as visit_days, q.visit_times_of_day, q.visit_at
+      q.needs_visit, q.visit_requested_at, q.visit_days::text[] as visit_days, q.visit_times_of_day, q.visit_at, q.visit_viewed_at
     from patients p
     join doctors d on d.id = p.doctor_id
     join questions q on q.patient_id = p.id and q.id::text = ${questionId}
@@ -65,6 +67,11 @@ export default async function AnswerPage({
     <div className="flex flex-1 flex-col bg-slate-100 px-5 pt-[51px]">
       {row.answer && !row.patient_viewed_at && (
         <ViewedAnswersEvent token={token} questionIds={[questionId]} />
+      )}
+
+      {/* Sprint 3 · B2: patient_views_booked_visit, once per booked visit. */}
+      {row.visit_at && !row.visit_viewed_at && (
+        <ViewedVisitEvent token={token} questionIds={[questionId]} />
       )}
 
       <Link
@@ -148,6 +155,19 @@ export default async function AnswerPage({
             </p>
           </div>
         </section>
+      )}
+
+      {/* Sprint 3 · B2: the booked time replaces the "Visit requested" box (Figma "S3 4", "S3 4b"). */}
+      {row.visit_at && (
+        <YourVisit
+          token={token}
+          questionId={questionId}
+          visitAt={row.visit_at}
+          days={isoDays(row.visit_days)}
+          windows={row.visit_times_of_day ?? []}
+          confirmed={confirmed}
+          variant="frame"
+        />
       )}
 
       {row.answer && !visitWaiting && (

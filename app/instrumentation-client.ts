@@ -24,6 +24,8 @@ const eventProperties: Record<string, readonly string[]> = {
     "days_offered",
     "times_of_day",
   ],
+  doctor_books_visit: ["doctor_id", "patient_id", "question_id", "hours_since_request"],
+  patient_views_booked_visit: ["patient_id", "doctor_id", "question_id", "days_until_visit"],
 };
 
 const sdkProperties = [
@@ -38,6 +40,7 @@ function analyticsPath(pathname: string) {
   if (/^\/p\/[^/]+\/questions\/[^/]+\/visit\/?$/.test(pathname)) return "/p/[token]/questions/[questionId]/visit";
   if (/^\/p\/[^/]+\/?$/.test(pathname)) return "/p/[token]";
   if (/^\/d\/[^/]+\/?$/.test(pathname)) return "/d/[token]";
+  if (/^\/d\/[^/]+\/visits\/?$/.test(pathname)) return "/d/[token]/visits";
   return "/other";
 }
 

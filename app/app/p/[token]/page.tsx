@@ -5,6 +5,8 @@ import { daysLabel, isoDays, windowsLabel } from "@/lib/visits";
 import OpensDoctorListEvent from "./OpensDoctorListEvent";
 import ConfirmResolutionButton from "./ConfirmResolutionButton";
 import ViewedAnswersEvent from "./ViewedAnswersEvent";
+import ViewedVisitEvent from "./ViewedVisitEvent";
+import YourVisit from "./YourVisit";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +26,7 @@ type Question = {
   visit_days: unknown;
   visit_times_of_day: string[] | null;
   visit_at: string | null;
+  visit_viewed_at: string | null;
 };
 
 // S2 · Gela opens his link and finds his doctor (Figma frame "MVP 1 · Your doctor").
@@ -52,7 +55,7 @@ export default async function PatientHome({
 
   const questions = (await sql`
     select id::text as id, body, created_at, answer, answered_at, patient_confirmed_at, patient_viewed_at, not_resolved_reason,
-      needs_visit, visit_requested_at, visit_days::text[] as visit_days, visit_times_of_day, visit_at
+      needs_visit, visit_requested_at, visit_days::text[] as visit_days, visit_times_of_day, visit_at, visit_viewed_at
     from questions
     where patient_id = ${row.patient_id}
     order by created_at desc, id desc`) as Question[];
@@ -97,6 +100,12 @@ export default async function PatientHome({
       <ViewedAnswersEvent
         token={token}
         questionIds={questions.filter((question) => question.answer && !question.patient_viewed_at).map((question) => question.id)}
+      />
+
+      {/* Sprint 3 · B2: patient_views_booked_visit, once per booked visit shown on a card below. */}
+      <ViewedVisitEvent
+        token={token}
+        questionIds={questions.filter((question) => question.visit_at && !question.visit_viewed_at).map((question) => question.id)}
       />
 
       {/* S5 and S1 · Gela reads the answer, then confirms it (Figma MVP frames for "My questions" and "Resolved"). */}
@@ -145,6 +154,18 @@ export default async function PatientHome({
                   >
                     {question.patient_confirmed_at ? "View answer" : "Read answer"} →
                   </Link>
+                  {/* Sprint 3 · B2: the booked time replaces the "Visit requested" box (Figma "S3 4", "S3 4b"). */}
+                  {question.visit_at && (
+                    <YourVisit
+                      token={token}
+                      questionId={question.id}
+                      visitAt={question.visit_at}
+                      days={isoDays(question.visit_days)}
+                      windows={question.visit_times_of_day ?? []}
+                      confirmed={Boolean(question.patient_confirmed_at)}
+                      variant="card"
+                    />
+                  )}
                   {/* Sprint 3 · B1: same choices as the full answer page. */}
                   {question.visit_requested_at && !question.visit_at ? (
                     <p className="rounded-xl border border-brand-soft bg-white p-3 text-sm font-semibold text-brand-dark">

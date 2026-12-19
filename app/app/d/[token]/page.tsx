@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { sql } from "@/lib/db";
 import { clockTime, initials, timeAgo } from "@/lib/format";
+import {
+  daysLabel, isoDays, isPickedTime, todayInTbilisi, visitDayAndTime, visitLabel, windowsLabel,
+} from "@/lib/visits";
 import AnswerForm from "./AnswerForm";
+import BookVisitForm from "./BookVisitForm";
+import DoctorHeader from "./DoctorHeader";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +18,10 @@ type Question = {
   answered_at: string | null;
   patient_confirmed_at: string | null;
   needs_visit: boolean;
+  visit_requested_at: string | null;
+  visit_days: unknown;
+  visit_times_of_day: string[] | null;
+  visit_at: string | null;
   first_name: string;
 };
 
@@ -63,7 +72,8 @@ export default async function DoctorPage({
 
   // Only this doctor's questions: another doctor's token never reaches them.
   const questions = (await sql`
-    select q.id::text as id, q.body, q.created_at, q.answer, q.answered_at, q.patient_confirmed_at, q.needs_visit, p.first_name
+    select q.id::text as id, q.body, q.created_at, q.answer, q.answered_at, q.patient_confirmed_at, q.needs_visit,
+      q.visit_requested_at, q.visit_days::text[] as visit_days, q.visit_times_of_day, q.visit_at, p.first_name
     from questions q
     join patients p on p.id = q.patient_id
     where q.doctor_id = ${doctor.id}
@@ -75,27 +85,27 @@ export default async function DoctorPage({
     questions.find((question) => !question.answer) ??
     questions[0];
 
+  // Sprint 3 · B2 (Figma "S3 5"): the visit request on the question it came from.
+  const visitsWaiting = questions.filter(
+    (question) => question.visit_requested_at && !question.visit_at && !question.patient_confirmed_at,
+  ).length;
+  const requestedDays = isoDays(selected?.visit_days);
+  const requestedWindows = selected?.visit_times_of_day ?? [];
+  const booked = selected?.visit_at ? visitDayAndTime(selected.visit_at) : null;
+  // The doctor's other visits booked through MediBook, to show clashes on the chosen day.
+  const otherVisits = questions
+    .filter((question) => question.visit_at && question.id !== selected?.id)
+    .map((question) => ({ ...visitDayAndTime(question.visit_at!), name: question.first_name }));
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-4 md:px-8">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-xl font-bold leading-none text-white">
-              +
-            </span>
-            <span className="text-lg font-bold text-brand-dark">MediBook</span>
-          </div>
-          <span className="rounded-lg bg-brand-tint px-3 py-1.5 text-sm font-semibold text-brand-dark">Questions</span>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold tracking-wide text-slate-500">
-            DOCTOR · PRIVATE LINK
-          </span>
-          <span className="text-sm font-semibold">
-            {doctor.display_name} · {doctor.specialty}
-          </span>
-        </div>
-      </header>
+      <DoctorHeader
+        token={token}
+        active="questions"
+        doctorName={doctor.display_name}
+        specialty={doctor.specialty}
+        visitsWaiting={visitsWaiting}
+      />
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-5 py-6 md:px-8">
         <div>
@@ -136,6 +146,13 @@ export default async function DoctorPage({
                       <Badge status={statusOf(question)} />
                     </div>
                     <p className="line-clamp-2 text-xs text-slate-600">{question.body}</p>
+                    {question.visit_at ? (
+                      <p className="text-xs font-semibold text-brand-dark">Visit: {visitLabel(question.visit_at)}</p>
+                    ) : (
+                      question.visit_requested_at && (
+                        <p className="text-xs font-semibold text-orange-700">Asked for a visit · no time yet</p>
+                      )
+                    )}
                   </Link>
                 );
               })}
@@ -177,6 +194,43 @@ export default async function DoctorPage({
                     <p className="rounded-xl border border-brand-soft bg-brand-tint p-3 font-semibold text-brand-dark">
                       ✓ Answer sent. {selected.first_name} will see it when they open their link.
                     </p>
+                  )}
+                  {selected.visit_requested_at && (
+                    <div className="flex flex-col gap-3 border-t border-slate-200 pt-4">
+                      <div>
+                        <p className="mb-1.5 text-xs font-semibold tracking-wide text-slate-500">
+                          VISIT REQUEST · {timeAgo(selected.visit_requested_at).toUpperCase()}
+                        </p>
+                        <p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm">
+                          {selected.first_name} can come on{" "}
+                          <span className="font-semibold">{daysLabel(requestedDays)}</span>,{" "}
+                          <span className="font-semibold">{windowsLabel(requestedWindows)}</span> (Tbilisi time).
+                        </p>
+                      </div>
+                      {booked && (
+                        <p className="text-sm font-semibold text-brand-dark">
+                          ✓ Visit booked: {visitLabel(selected.visit_at!)}
+                          {!isPickedTime(booked.day, booked.time, requestedDays, requestedWindows) && (
+                            <span className="block text-xs font-normal text-slate-600">
+                              Not one of the times {selected.first_name} picked. They can ask for another time.
+                            </span>
+                          )}
+                        </p>
+                      )}
+                      {!selected.patient_confirmed_at && (
+                        <BookVisitForm
+                          key={`${selected.id}:${new Date(selected.visit_requested_at).getTime()}`}
+                          token={token}
+                          questionId={selected.id}
+                          patientName={selected.first_name}
+                          requestedDays={requestedDays}
+                          windows={requestedWindows}
+                          today={todayInTbilisi()}
+                          booked={booked}
+                          otherVisits={otherVisits}
+                        />
+                      )}
+                    </div>
                   )}
                 </>
               ) : (
