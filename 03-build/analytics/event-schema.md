@@ -13,17 +13,20 @@ Your metric is only as good as your instrumentation. Every row here becomes one 
 | Step | Event (actor_verb_object) | Fired by | Properties | Owner | Live |
 |---|---|---|---|---|---|
 | Acquisition | patient_opens_doctor_list | patient | patient_id, source (demo_invite, clinic_referral, other) | GP | yes |
-| Activation (precursor) | patient_selects_visit_type | patient | patient_id, doctor_id, visit_type (renewal, check_up, new_or_changed), planned_minutes, has_description | GP | no (booking is on the cut list) |
-| Retention | patient_confirms_repeat_booking | patient | patient_id, doctor_id, slot_id, appointment_id, visit_type (renewal, check_up, new_or_changed), planned_minutes, time_to_book_seconds, days_since_last_confirm | GP | no (booking is on the cut list) |
-| Activation | doctor_marks_visit_seen | doctor | doctor_id, patient_id, appointment_id, slot_id, visit_type (renewal, check_up, new_or_changed), planned_minutes, actual_minutes | LM | no (booking is on the cut list) |
-| Activation | doctor_marks_visit_no_show | doctor | doctor_id, patient_id, appointment_id, slot_id | LM | no (booking is on the cut list) |
+| Activation (precursor) | patient_selects_visit_type | patient | patient_id, doctor_id, visit_type (renewal, check_up, new_or_changed), planned_minutes, has_description | GP | no (slots and visit types stay cut in Sprint 3) |
+| Retention | patient_confirms_repeat_booking | patient | patient_id, doctor_id, slot_id, appointment_id, visit_type (renewal, check_up, new_or_changed), planned_minutes, time_to_book_seconds, days_since_last_confirm | GP | no (slots and visit types stay cut in Sprint 3) |
+| Activation | doctor_marks_visit_seen | doctor | doctor_id, patient_id, appointment_id, slot_id, visit_type (renewal, check_up, new_or_changed), planned_minutes, actual_minutes | LM | no (slots and visit types stay cut in Sprint 3) |
+| Activation | doctor_marks_visit_no_show | doctor | doctor_id, patient_id, appointment_id, slot_id | LM | no (slots and visit types stay cut in Sprint 3) |
 | Activation (north star) ★ | patient_confirms_remote_resolution | patient | patient_id, doctor_id, resolution_type (renewal, answer), days_since_request, is_first_resolution_for_patient | LM | yes |
-| Activation | receptionist_books_appointment | receptionist | receptionist_id, patient_id, doctor_id, slot_id, appointment_id, visit_type (renewal, check_up, new_or_changed), planned_minutes, routing_basis (patient_preference, specialty_match, closest_available, receptionist_recommendation), time_to_book_seconds, is_new_patient | JP | no (booking is on the cut list) |
-| Activation | receptionist_adds_ad_hoc_block | receptionist | receptionist_id, doctor_id, slot_id, visit_type (renewal, check_up, new_or_changed), duration_minutes, doctor_agreed | JP | no (booking is on the cut list) |
+| Activation | receptionist_books_appointment | receptionist | receptionist_id, patient_id, doctor_id, slot_id, appointment_id, visit_type (renewal, check_up, new_or_changed), planned_minutes, routing_basis (patient_preference, specialty_match, closest_available, receptionist_recommendation), time_to_book_seconds, is_new_patient | JP | no (slots and visit types stay cut in Sprint 3) |
+| Activation | receptionist_adds_ad_hoc_block | receptionist | receptionist_id, doctor_id, slot_id, visit_type (renewal, check_up, new_or_changed), duration_minutes, doctor_agreed | JP | no (slots and visit types stay cut in Sprint 3) |
 | Activation (precursor) | patient_sends_question | patient | patient_id, doctor_id, question_id, char_count (never the text) | JP | yes |
-| Activation (precursor) | doctor_answers_question | doctor | doctor_id, patient_id, question_id, minutes_since_question | JP | yes |
+| Activation (precursor) | doctor_answers_question | doctor | doctor_id, patient_id, question_id, minutes_since_question, needs_visit (true, false; Sprint 3), used_draft (true, false; Sprint 3, only if D1 ships) | JP | yes (needs_visit and used_draft: no, Sprint 3) |
 | Activation (precursor) | patient_views_answer | patient | patient_id, doctor_id, question_id, minutes_since_answer | JP | yes |
 | Activation (failure path) | patient_reports_not_resolved | patient | patient_id, doctor_id, question_id, reason (book_visit, medicine, other), days_since_request | BS | yes |
+| Activation (failure path, next step) | patient_requests_visit | patient | patient_id, doctor_id, question_id, source (doctor_tick, not_resolved, another_time), days_since_answer, days_offered, times_of_day (list of morning, afternoon, evening; empty = any time) | JP | no (Sprint 3, B1) |
+| Activation (failure path, next step) | doctor_books_visit | doctor link (the doctor, or the teammate who set up the patient's link, while the clinic has no login) | doctor_id, patient_id, question_id, hours_since_request | LM | no (Sprint 3, B2) |
+| Activation (failure path, next step) | patient_views_booked_visit | patient | patient_id, doctor_id, question_id, days_until_visit | LM | no (Sprint 3, B2) |
 
 Referral and Revenue are empty on purpose. There is nothing to refer and nothing to pay for before Week 12.
 
@@ -38,6 +41,7 @@ Referral and Revenue are empty on purpose. There is nothing to refer and nothing
 - `patient_id` on every patient-facing event. Staff-only schedule events carry `receptionist_id`, `doctor_id` and `slot_id` instead. It is an id our app made up. No names, phone numbers, allergies, or message text anywhere in analytics — the question feature records `thread_id` and character counts, never the text, and a sugar reading like 3.4 is clinical data, not analytics.
 - The patient's brief description of the visit reason never goes into analytics; events carry only `has_description` (true/false) and `visit_type`.
 - The north star event is fired by the patient, because the patient receives the value and the prototype plan's riskiest assumption ("book independently, without help") is about the patient.
+- Sprint 3 adds `patient_requests_visit`, `doctor_books_visit` and `patient_views_booked_visit`, written here before the build (Live = no) and switched to yes after the walk. Experiment 1 earned them: booking by hand spared 4 of 4 booked patients the call or trip just to book, and both real `patient_reports_not_resolved` taps had the reason `book_visit` (`03-build/experiments/experiment-1.md`). They carry no visit reason, no day names and no text; the days the patient picked stay in the database, and analytics gets only `days_offered` (a count) and `times_of_day` (fixed choices only). A booked visit is not a remote resolution, so none of them counts toward the north star; they measure the step after "come in".
 - `patient_views_doctor_slots` and first-booking confirm stay in the plan, not the schema. The failure-path event, patient_reports_not_resolved, was added in Week 8 because confirms were low: 2 of 4 answered patients read the answer and did not confirm, and the page had no way to say why.
 
 ## Reconcile plan

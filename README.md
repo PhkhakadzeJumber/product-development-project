@@ -6,7 +6,7 @@
 
 | Link | Status |
 |---|---|
-| Prototype | [MediBook – Prototype v2 (Figma)](https://www.figma.com/design/IpY7rSiyfbMEHxrYnSCr4f/MediBook-%E2%80%93-Prototype-v2?node-id=0-1&p=f&t=59gpbraJl0VLMdPS-0) |
+| Prototype | [MediBook – Prototype v2 (Figma)](https://www.figma.com/design/50ESriUoUouf4RFpuyNfb9/MediBook-%E2%80%93-Prototype-v2?node-id=0-1) |
 | Live product | [MediBook, live (Vercel)](https://product-development-project.vercel.app/) |
 | Analytics dashboard (PostHog) | [MediBook north star — public dashboard](https://eu.posthog.com/shared/wVkOOfkt-AVqHEnKUs6w1O7gshNQpg) |
 | 12-month model | coming Week 12 |
