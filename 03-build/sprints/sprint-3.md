@@ -65,6 +65,10 @@ Done when the time entered on the doctor's link appears on the patient's page an
 
 The three new events and the new properties (`needs_visit`, and `used_draft` if D1 runs) were added to `03-build/analytics/event-schema.md` before the build, with Live = no. Done when Live says yes beside each one the walk saw in PostHog Activity, all three are on the allowlist in `app/instrumentation-client.ts`, the new columns and properties are listed in `07-legal/privacy-notice.md`, and the dashboard has one tile: `patient_requests_visit`, `doctor_books_visit` and `patient_views_booked_visit` per week as step counts, internal filter on.
 
+**Checks 19.12 (GP):** allowlist has `patient_requests_visit` with all 7 properties and `doctor_answers_question` with `needs_visit`; `07-legal/privacy-notice.md` lists all 8 visit columns and every Sprint 3 event property.
+
+**Dashboard tile 19.12 (GP):** `B3 · visit request → booked → viewed (weekly step counts)` on the MediBook north star dashboard (1158122), insight 8413647: the three events per week as step counts, internal filter on; the two B2 events stay empty until B2 is live.
+
 ### E1 · Eval run 2 of prompt-v1 · owner JP · reviewer GP · 3 h
 
 The same 20 cases, the same checks and judge rubric as run 1, with prompt-v1, on the model D1 will call (Claude, the provider named in the privacy notice). Run 1 used ChatGPT, so run 2 also shows whether the cases hold on the model we ship. Done when `03-build/evals/results/run-2.md` is committed with every check's score and a clear line: zero-tolerance failures yes or no (cases 07 and 12 first).
