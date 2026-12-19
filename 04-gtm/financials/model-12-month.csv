@@ -1,0 +1,34 @@
+12-month model: MediBook,,,,,,,,,,,,,
+"Fill in the yellow cells only. Everything else is a formula. Label every input: observed, decided or guessed.",,,,,,,,,,,,,
+Input,Value,Label,"If observed: how many, and when. If guessed: why this number",Worst value you could plausibly see,LTV to CAC if only this changes,,,,,,,,
+REACH: new people reached each month,8,decided,"What 8.5 hours of setup reached once, 27.11 to 09.12: 8 patients given a working link. Not shown to repeat: nobody new since 09.12",,,,,,,,,,
+"Cost to reach one person, GEL (hours x your hourly rate, plus cash, divided by people reached)",10.6,observed,"85 GEL (8.5 h x 10 GEL, no cash) for 8 patients, 27.11 to 09.12",21.2,1.13,,,,,,,,
+ACTIVATE: share of people reached who become active,1,observed,"8 of 8 patients with a link sent a question (patient_sends_question), 27.11 to 09.12. Small, picked by us",0.5,1.13,,,,,,,,
+PAY: share of active users who pay,0.3,guessed,Nobody has been asked to pay. Older patients on small pensions; the clinic visit itself is free,0.1,0.75,,,,,,,,
+"PRICE: what one paying customer pays per month, GEL",10,decided,About one round-trip fare. No patient has paid it,,,,,,,,,,
+"Cost to serve one paying customer per month, GEL",2,guessed,About ten minutes of our time per patient a month at 10 GEL/h; hosting 0 on free plans; model calls under 0.1. Assumes a notification replaces our twice-daily link checks (not built),6,1.13,,,,,,,,
+LEAVE: share of paying customers who leave each month,0.1,guessed,A condition settles or the patient changes doctor. Nobody has paid for even one month,0.25,0.91,,,,,,,,
+One customer,,,,,,,,,,,,,
+"Margin per customer per month, GEL (price minus cost to serve)",8,,,,,,,,,,,,
+Average months a customer stays (1 divided by LEAVE),10.0,,,,,,,,,,,,
+"Lifetime value, GEL (margin x months)",80.0,,,,,,,,,,,,
+"Cost to get one paying customer, GEL (CAC)",35.33,,,,,,,,,,,,
+LTV to CAC,2.26,,,,,,,,,,,,
+Payback: months until a customer repays what they cost,4.42,,,,,,,,,,,,
+Kill assumption,,,,,,,,,,,,,
+The business fails if:,"Fewer than 3 of the 5 patients we ask give a date in January to pay the first 10 GEL (the PAY row at 10 percent, not 30).",,,,,,,,,,,,
+We will know by:,"The pricing test in 04-gtm/pricing-test.md, asked by Wednesday 23.12, answers counted within 7 days of each ask.",,,,,,,,,,,,
+Who finds out (initials):,JP,,,,,,,,,,,,
+Month,1,2,3,4,5,6,7,8,9,10,11,12,Year
+REACH: people reached,8,8,8,8,8,8,8,8,8,8,8,8,96
+ACTIVATE: new active users,8,8,8,8,8,8,8,8,8,8,8,8,96
+PAY: new paying customers,2.4,2.4,2.4,2.4,2.4,2.4,2.4,2.4,2.4,2.4,2.4,2.4,28.8
+Paying customers at the start of the month,0,2.4,4.56,6.5,8.25,9.83,11.25,12.52,13.67,14.7,15.63,16.47,
+LEAVE: customers who leave,0.0,0.24,0.46,0.65,0.83,0.98,1.12,1.25,1.37,1.47,1.56,1.65,11.58
+Paying customers at the end of the month,2.4,4.56,6.5,8.25,9.83,11.25,12.52,13.67,14.7,15.63,16.47,17.22,
+"PRICE: revenue, GEL",24.0,45.6,65.04,82.54,98.28,112.45,125.21,136.69,147.02,156.32,164.69,172.22,1330.05
+"Cost to serve, GEL",4.8,9.12,13.01,16.51,19.66,22.49,25.04,27.34,29.4,31.26,32.94,34.44,266.01
+"Spent on reaching people, GEL",84.8,84.8,84.8,84.8,84.8,84.8,84.8,84.8,84.8,84.8,84.8,84.8,1017.6
+"Net for the month, GEL",-65.6,-48.32,-32.77,-18.77,-6.17,5.16,15.37,24.55,32.82,40.25,46.95,52.97,46.44
+"Running total, GEL",-65.6,-113.92,-146.69,-165.46,-171.63,-166.47,-151.1,-126.55,-93.74,-53.48,-6.54,46.44,
+"Reading it: the Running total row is cash plus your own hours at the rate you chose. If it never turns upward, find the input that would change that.",,,,,,,,,,,,,
