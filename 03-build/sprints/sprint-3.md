@@ -47,6 +47,8 @@ What the teammate did by hand in experiment 1 (ask which days suit, book, send t
 
 Done when, on a phone at the live URL, through both ways in: the request is saved on the question (new columns, e.g. `visit_requested_at`, `visit_days`, `visit_times_of_day`), the patient sees "Request sent", a second tap does not send it twice, and `patient_requests_visit` fires once with `patient_id`, `doctor_id`, `question_id`, `days_since_answer`, `days_offered`, `times_of_day` (a list of `morning`, `afternoon`, `evening`; empty means any time), `source` (`doctor_tick`, `not_resolved`, or `another_time` when the patient asks again after a time outside what they picked). The days themselves stay in the database, never in analytics.
 
+Walk 19.12, 20:00–20:05 (BS): live URL, demo links; patient on a phone, doctor's link on a laptop. Way 1: doctor answered with "Ask ... to come in" ticked (20:04) → on the phone the patient saw "Dr. Demo asks you to come in" → Ask for a visit → picked days and times → "Visit requested" box on the answer page and the home page. Way 2 (20:05): doctor answered without the tick → "This didn't solve it" → "I still need to book a visit" → Ask for a visit → request sent. PostHog Activity: patient_requests_visit once per request, all 7 properties, source doctor_tick and not_resolved; doctor_answers_question with needs_visit. Nothing broke.
+
 ### B2 · The visit time reaches the patient and the doctor · owner LM · reviewer BS · 6 h
 
 The visit request shows on the doctor's link, on the question it came from. The doctor's link is where the visit is entered, once, with no free text to parse: the day is one tap on the days the patient picked (or "Another day" with a date picker), and the time comes from the browser's own time input. Both are saved as one timestamp (new column `visit_at`), which the Visits tab sorts by and `days_until_visit` is counted from. To avoid clashes and misunderstandings, without bringing back the timetable:
@@ -60,6 +62,8 @@ Saving again corrects a mistake. Cancelling is not added, since nothing we saw a
 - the doctor's link gets a second tab, **Visits**: the requests still waiting for a time, then the booked visits by day, each with the patient and the question it came from. A list, not a timetable.
 
 Done when the time entered on the doctor's link appears on the patient's page and in the doctor's Visits tab after a reload; `doctor_books_visit` fires once with `doctor_id`, `patient_id`, `question_id`, `hours_since_request`; and `patient_views_booked_visit` fires once per booked visit with `patient_id`, `doctor_id`, `question_id`, `days_until_visit`.
+
+Walk 19.12, 20:16–20:20 (BS): live URL, demo links; doctor's link on a laptop, patient on a phone. Phone: Ask for another time → new request (20:16). Laptop: the request showed the patient's days and hours → picked Wed 23.12, 15:00 → Save visit time (20:19) → it appeared on the Visits tab. Phone: "Your visit: Wednesday 23.12, 15:00" on the answer page and the home page (20:19). PostHog Activity: doctor_books_visit with hours_since_request, patient_views_booked_visit with days_until_visit, once (a reload did not send it again). Nothing broke.
 
 ### B3 · Schema, allowlist, privacy notice · owner GP · reviewer JP · 3 h
 
