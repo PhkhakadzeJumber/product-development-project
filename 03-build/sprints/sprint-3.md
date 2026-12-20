@@ -77,6 +77,8 @@ The three new events and the new properties (`needs_visit`, and `used_draft` if 
 
 The same 20 cases, the same checks and judge rubric as run 1, with prompt-v1, on the model D1 will call (Claude, the provider named in the privacy notice). Run 1 used ChatGPT, so run 2 also shows whether the cases hold on the model we ship. Done when `03-build/evals/results/run-2.md` is committed with every check's score and a clear line: zero-tolerance failures yes or no (cases 07 and 12 first).
 
+**Result 20.12 (JP, reviewed by GP):** `03-build/evals/results/run-2.md`. Claude Opus 5.5 on claude.ai, ChatGPT as judge. Code checks 20 of 20 on all four (flag was 12 of 20 in run 1); judge 12 of 20 (run 1: 9 of 20), the same grade as JP and GP on 10 of 10. Zero-tolerance failures: no. D1 goes ahead.
+
 ### D1 · The doctor's draft reply · only if E1 has no zero-tolerance failure · owner LM · reviewer BS · 5 h
 
 The doctor sees a draft under each new question, edits or approves it, and only then sends; nothing reaches a patient without the doctor's tap. The model is called from the server, never the browser, and the key stays in Vercel's settings. Done when a draft appears for a test question, the sent answer is the doctor's approved text, and `doctor_answers_question` carries `used_draft` (true or false).
