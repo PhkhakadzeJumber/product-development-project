@@ -5,7 +5,14 @@ const eventProperties: Record<string, readonly string[]> = {
   $pageview: [],
   patient_opens_doctor_list: ["patient_id", "source"],
   patient_sends_question: ["patient_id", "doctor_id", "question_id", "char_count"],
-  doctor_answers_question: ["doctor_id", "patient_id", "question_id", "minutes_since_question", "needs_visit"],
+  doctor_answers_question: [
+    "doctor_id",
+    "patient_id",
+    "question_id",
+    "minutes_since_question",
+    "needs_visit",
+    "used_draft",
+  ],
   patient_views_answer: ["patient_id", "doctor_id", "question_id", "minutes_since_answer"],
   patient_confirms_remote_resolution: [
     "patient_id",
