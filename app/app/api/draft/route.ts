@@ -6,9 +6,11 @@ import { buildDraftPrompt, parseDraftReply } from "@/lib/draft";
 // Sprint 3 · D1 · the doctor's draft reply. The model is called here, on the server, and
 // nowhere else: ANTHROPIC_API_KEY lives in app/.env.local and in Vercel's settings only.
 
-// The model and effort eval run 2 passed on (03-build/evals/results/run-2.md).
-// A different model needs a new eval run first, so there is no fallback model either.
-const MODEL = "claude-opus-5-5";
+// While we test, the drafts come from Claude Haiku 5.5, the cheapest model. Eval run 2
+// passed on Claude Opus 5.5 (03-build/evals/results/run-2.md), not on Haiku: before real
+// patients get drafts, set DRAFT_MODEL=claude-opus-5-5 in Vercel (no code change), or run
+// the eval again on Haiku. No fallback model, so a draft never comes from an untested one.
+const MODEL = process.env.DRAFT_MODEL || "claude-haiku-5-5";
 const EFFORT = "medium";
 // The draft itself is about 5 short sentences. On this model the limit also counts the
 // model's own thinking, so it is set well above the draft; a reply that still hits it
