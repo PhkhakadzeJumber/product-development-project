@@ -9,7 +9,7 @@
 | Prototype | [MediBook – Prototype v2 (Figma)](https://www.figma.com/design/50ESriUoUouf4RFpuyNfb9/MediBook-%E2%80%93-Prototype-v2?node-id=0-1) |
 | Live product | [MediBook, live (Vercel)](https://product-development-project.vercel.app/) |
 | Analytics dashboard (PostHog) | [MediBook north star — public dashboard](https://eu.posthog.com/shared/wVkOOfkt-AVqHEnKUs6w1O7gshNQpg) |
-| 12-month model | coming Week 12 |
+| 12-month model | [MediBook – 12-month model (Google Sheets)](https://docs.google.com/spreadsheets/d/1KINtRQP87zUaaqwBVE9z4VHJJ8IFwfEoIdiOtdU8SI0/edit?usp=sharing) |
 | Pitch deck | coming Week 13 |
 | One-pager | coming Week 15 |
 
