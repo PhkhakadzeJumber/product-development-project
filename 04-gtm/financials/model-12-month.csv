@@ -5,7 +5,7 @@ Input,Value,Label,"If observed: how many, and when. If guessed: why this number"
 REACH: new people reached each month,8,decided,"What 8.5 hours of setup reached once, 27.11 to 09.12: 8 patients given a working link. Not shown to repeat: nobody new since 09.12",,,,,,,,,,
 "Cost to reach one person, GEL (hours x your hourly rate, plus cash, divided by people reached)",11,observed,"85 GEL (8.5 h x 10 GEL, no cash) for 8 patients, 27.11 to 09.12",21,1.1 to 1,,,,,,,,
 ACTIVATE: share of people reached who become active,100%,observed,"8 of 8 patients with a link sent a question (patient_sends_question), 27.11 to 09.12. Small, picked by us",50%,1.1 to 1,,,,,,,,
-PAY: share of active users who pay,30%,guessed,Nobody has been asked to pay. Older patients on small pensions; the clinic visit itself is free,10%,0.8 to 1,,,,,,,,
+PAY: share of active users who pay,30%,observed,"3 of 5 asked gave a January date to pay (20.12). Kept at 30%, not 60%: promises, not payments",10%,0.8 to 1,,,,,,,,
 "PRICE: what one paying customer pays per month, GEL",10,decided,About one round-trip fare. No patient has paid it,,,,,,,,,,
 "Cost to serve one paying customer per month, GEL",2,guessed,About ten minutes of our time per patient a month at 10 GEL/h; hosting 0 on free plans; model calls under 0.1. Assumes a notification replaces our twice-daily link checks (not built),6,1.1 to 1,,,,,,,,
 LEAVE: share of paying customers who leave each month,10%,guessed,A condition settles or the patient changes doctor. Nobody has paid for even one month,25%,0.9 to 1,,,,,,,,

@@ -45,10 +45,10 @@ If it fails: we do not lower the price. The person who asked calls each patient 
 
 | Code name | Asked on (day of the week is enough) | What they did | Their words |
 |---|---|---|---|
-| Patient-2 | not yet asked | | |
-| Patient-1 | not yet asked | | |
-| Patient-6 | not yet asked | | |
-| Patient-8 | not yet asked | | |
-| Patient-9 | not yet asked | | |
+| Patient-2 | Sunday 20.12 | No date. Asked what they would get for the money | "maybe, but i am not sure what date. What will i get if i pay can you explain a bit?" |
+| Patient-1 | Sunday 20.12 | Gave a date: 15 January, in the same reply | "yes, probably, in mid january, around there, i would say on the 15th exactly" |
+| Patient-6 | Sunday 20.12 | No date. Not sure it is worth the price | "interseting, I don't know if it is worth that much, i will think about it." |
+| Patient-8 | Sunday 20.12 | Gave a date: 10 January | "yes, for sure, maybe around january 10th. I like it and will use it definetely for that cheap price" |
+| Patient-9 | Sunday 20.12 | Gave a date, 5 January, with "I don't know exactly". Counted as a date (JP's call, 21.12) | "yes, but im not sure exactly when. maybe on the 5th of january or I don't know exactly, i will pay definetely though." |
 
-Result against section 5: open, 0 of 5 asked. The `DECISIONS.md` line is added when the result is in.
+Result against section 5: 3 of 5 gave a date in January (Patient-1 on the 15th, Patient-8 on the 10th, Patient-9 on the 5th): success, so Patient-3 and Patient-5 are not asked. It is a narrow pass. Patient-1 and Patient-9 both hedged ("probably", "I don't know exactly"); counted strictly it would be 1 of 5. A dated promise is not a payment: the real test is who pays in January. Patient-2 asked what they would get for the money, and Patient-6 was not sure it is worth 10 GEL. The result line is in `DECISIONS.md` (Wk11).

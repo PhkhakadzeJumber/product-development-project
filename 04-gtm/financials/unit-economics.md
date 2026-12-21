@@ -33,12 +33,12 @@ Counting only cash, the number is 0 GEL, our gut number. Counting our hours it i
 | Reach: new people per month | 8 patients | decided | What 8.5 hours of setup reached once, 27.11 to 09.12. We have not shown we can repeat it: nobody new has arrived since 09.12. |
 | Cost to reach one person, GEL | 10.6 | observed | 85 GEL (8.5 h x 10 GEL, no cash) for 8 patients, 27.11 to 09.12 |
 | Activate: share who become active | 100 percent | observed | 8 of 8 patients with a link sent a question, 27.11 to 09.12. Small, and the people were picked by us. |
-| Pay: share of active users who pay | 30 percent | guessed | Nobody has been asked. Many use something while it is free and stop when asked to pay; our patients are older, on small pensions, and the clinic visit itself is free. |
+| Pay: share of active users who pay | 30 percent | observed | 3 of 5 patients asked gave a date in January to pay 10 GEL (pricing test, 20.12). Kept at 30 percent, not 60: a dated promise is not a payment, 2 of the 3 hedged, and the 5 were among our most engaged patients. Who actually pays is counted in January. |
 | Price per month, GEL | 10 | decided | About one round-trip fare. No patient has paid it. |
 | Cost to serve one customer per month, GEL: hosting and database 0 on free plans, model calls for the draft reply under 0.1, about ten minutes of our time per patient a month (telling them an answer came, booking a visit by phone) at 10 GEL an hour | 2 | guessed | Estimated from the bookings in experiment 1, not measured over a month. It leaves out the twice-daily checks of each doctor's link (about 5 hours a month per doctor), which we assume a notification replaces; that is not built. |
 | Leave: share of paying customers who leave each month | 10 percent | guessed | A patient's condition can settle, or they change doctor. 1 in 10 a month is our guess; nobody has paid for even one month. |
 
-Guesses counted: 3 of 7. Two more (reach and price) are decisions nobody has tested.
+Guesses counted: 2 of 7 (Pay moved from guessed to observed on 20.12). Two more (reach and price) are decisions nobody has tested.
 
 ## 4. One customer
 
@@ -47,7 +47,7 @@ Guesses counted: 3 of 7. Two more (reach and price) are decisions nobody has tes
 | Margin per month | 10 minus 2 | 8 GEL | guessed (the 2) |
 | Months a customer stays | 1 divided by 0.10 | 10 | guessed |
 | Lifetime value (LTV) | 8 x 10 | 80 GEL | guessed |
-| Cost per paying customer (CAC) | 10.6 divided by (1.0 x 0.3) | 35.3 GEL | guessed (the 0.3) |
+| Cost per paying customer (CAC) | 10.6 divided by (1.0 x 0.3) | 35.3 GEL | observed (the 0.3, from 3 of 5 dated promises) |
 | LTV to CAC | 80 divided by 35.3 | 2.3 to 1 | guessed |
 | Payback, in months | 35.3 divided by 8 | 4.4 | guessed |
 
@@ -64,13 +64,14 @@ What changed from section 1, in one sentence: we believed a patient cost nothing
 **The business fails if:** fewer than 3 of the 5 patients we ask give us a date in January when they will pay the first 10 GEL (the Pay row at 10 percent, not 30).
 **We will know by:** the pricing test in `04-gtm/pricing-test.md`, asked by Wednesday 23.12, answers counted within 7 days of each ask.
 **Who finds out:** JP
+**Result, 20.12:** 3 of 5 gave a date in January (Patient-1, Patient-8, Patient-9), so the business does not fail on this test. A narrow pass: two of the three hedged. `04-gtm/pricing-test.md`, section 7.
 **Our counter-move, if we have one:** charge for the step that saved the trip, not for the month: 5 GEL each time a visit is booked for the patient (experiment 1: 4 of 4 booked patients spared the call or trip just to book). It needs no new code; the visit is booked through B2 as today and paid by transfer. The assumption it leaves us with: a patient who needs a visit pays 5 GEL to have it booked, at least once every two months.
 
 ## 6. The investor's three questions
 
 | The cell they will push on | Our answer: "It is a guess. We find out by ___, by ___." |
 |---|---|
-| Pay, 30 percent | It is a guess. Nobody has been asked. We find out by asking five patients who used MediBook for a dated commitment to pay 10 GEL in January, by Wednesday 23.12. |
+| Pay, 30 percent | It is no longer only a guess: 3 of 5 patients asked gave a date in January to pay 10 GEL (20.12), and we kept 30 percent because those are promises, not payments. We find out who actually pays by counting the payments in January. |
 | Leave, 10 percent | It is a guess: nobody has paid for even one month. We find out by counting who pays a second month, in February. |
 | Reach, 8 a month | It is a decision, not a result. The first 8 cost 8.5 hours, and nobody new has arrived since 09.12. We find out whether it repeats by counting patients who arrive through their doctor or another patient, with no setup from us, by Lab 12. |
 
