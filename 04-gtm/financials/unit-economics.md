@@ -71,12 +71,12 @@ What changed from section 1, in one sentence: we believed a patient cost nothing
 
 | The cell they will push on | Our answer: "It is a guess. We find out by ___, by ___." |
 |---|---|
-| Pay, 30 percent | It is no longer only a guess: 3 of 5 patients asked gave a date in January to pay 10 GEL (20.12), and we kept 30 percent because those are promises, not payments. We find out who actually pays by counting the payments in January. |
-| Leave, 10 percent | It is a guess: nobody has paid for even one month. We find out by counting who pays a second month, in February. |
-| Reach, 8 a month | It is a decision, not a result. The first 8 cost 8.5 hours, and nobody new has arrived since 09.12. We find out whether it repeats by counting patients who arrive through their doctor or another patient, with no setup from us, by Lab 12. |
+| Pay, 30 percent ("Where does that conversion number come from?") | We asked. 3 of the 5 patients who used it gave a date in January to pay 10 GEL (20.12). We kept 30 percent, not 60, because a promise is not a payment and two of the three hedged. We find out who actually pays by counting the payments in January. |
+| Leave, 10 percent ("What happens when they stop needing it?") | It is a guess: they leave, because a patient pays while a problem is fresh. That is why our counter-move is 5 GEL each time a visit is booked, not a month, so they pay only when they need it. We find out the real rate by counting who pays a second month, in February. |
+| Reach, 8 a month ("How do you get the next hundred?") | The first 8 cost 8.5 hours of our time, about 10.6 GEL each, and nobody new has arrived on their own since 09.12. The one channel that worked is the doctor: each doctor brings their own patients. We find out whether a doctor brings patients without us by Lab 12. |
 
 Default alive or default dead, on today's costs and today's revenue: dead. Alive in cash only because our costs are free plans and our own time; revenue is zero. In the model the running total turns upward in month 6 and only reaches about 46 GEL above zero in month 12, and only if 3 in 10 pay and a notification replaces our checks of the doctors' links.
-The question we could not answer in the lab: [filled in from the paired team's three questions]
+The question we could not answer in the lab: "How do you get the next hundred patients?" Our first 8 came only through our own setup, and nobody new has arrived since 09.12. GP asks Doctor-2 whether she would give the link to her other patients herself, and we count who arrives without us by Lab 12.
 
 ## 7. One salary
 
