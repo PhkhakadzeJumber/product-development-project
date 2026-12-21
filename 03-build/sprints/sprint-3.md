@@ -91,9 +91,15 @@ Walk 20.12, 21:24–21:32 (BS): patient on phone, doctor on laptop, live site. B
 
 No real question has arrived since 09.12 and no patient has sent a second one, so nobody will reach the new step unless they come back. Once B1 and B2 are live, each teammate sends the patients whose links they set up one message: they can ask their doctor again on the same link, and if the answer says to come in, they can ask for a visit there. Until there is a notification, the teammate who set up a patient's link opens the doctor's link at 10:00 and 18:00 each day, so a visit request never waits more than a day. Done when every field-week patient (Patient-1 to 3 and 5 to 9) has had the message, with the day noted here, and Doctor-2 has been asked once whether she opened the Visits tab and whether it told her anything her clinic's schedule did not, with her words noted here.
 
+**Team error, 22.12 00:10 (JP):** the AI drafts on two real Doctor-1 questions (Patient-1, Patient-5) were sent from the doctor's link by a teammate, unedited. Neither patient had opened them; the answers are reverted to unanswered at 00:20, drafts kept for the doctor. The two `doctor_answers_question` events from 00:10 are excluded from every count.
+
+**22.12 (JP):** Patient-5 asked again at 00:32 (the 30.11 question was never answered). JP messaged Doctor-1 at 00:34; Doctor-1 answered at 00:40 with the AI draft, edited, flag DANGER, "come in" ticked. Patient-5 opened it and asked for a visit at 00:43 (Friday 25.12, morning); Doctor-1 booked it in the Visits tab for Friday 25.12 at 11:00, at 00:48, and the patient saw it at 00:48. Without our message the doctor would not have known: there is no notification.
+
 ### W1 · Receptionist walkthrough · owner JP · reviewer GP · 1 h
 
 `03-build/mvp-boundary.md` brings the reception desk back only "if a Receptionist-1 walkthrough supports it", and it never ran. JP shows the polyclinic receptionist from logs 08 and 09 the doctor's Visits tab and the visit request screen, and asks one question: would she enter these visits herself from here, instead of the team? Done when her answer, in her words, and what she did on the screen are noted here. It decides whether reception comes back in Sprint 4; nothing is built for it in Sprint 3.
+
+**Walk 22.12, 00:15–00:19 (JP):** demo links only. The demo patient asked a question at 00:15, the demo doctor answered it with "come in" ticked at 00:16, and the patient asked for a visit at 00:18 (Thursday 24.12, evening). The receptionist, on the demo doctor's Visits tab, found the request and picked a time inside it herself, Thursday 24.12 at 19:00, booked at 00:19. Asked whether she would enter these visits herself from here, instead of the team: "I can definetely handle it myself, yes. It is simple." Reception can come back in Sprint 4.
 
 ## Slip rule
 
@@ -106,3 +112,5 @@ Written before the sprint starts, never edited afterwards.
 **By Lab 12:** 2 `patient_requests_visit` from real patients, not our team, and 2 `doctor_books_visit`, each within 24 hours of its request.
 
 **We are wrong if:** 0 `patient_requests_visit` from real patients by Lab 12, or a request waits more than 24 hours without `doctor_books_visit`.
+
+**Result, 22.12 at 00:50, before Lab 12 (JP):** partly right. 1 of 2 `patient_requests_visit` from real patients (Patient-5, 22.12 at 00:43) and 1 of 2 `doctor_books_visit`, booked by Doctor-1 5 minutes after the request. The "we are wrong if" did not fire: there was a real request, and it did not wait 24 hours. The whole loop ran with a real patient and a real doctor in 16 minutes (question, AI draft edited by the doctor, "come in", visit request, booking, the patient seeing it), but only because JP messaged Doctor-1: the same patient's 30.11 question had waited three weeks unanswered. Only 1 of 8 patients came back after the 20.12 message. The two things to fix next: the doctor is told about a new question only by us (no notification), and patients rarely come back on their own.
