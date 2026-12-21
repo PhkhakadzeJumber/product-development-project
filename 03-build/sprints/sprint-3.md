@@ -85,6 +85,8 @@ The doctor sees a draft under each new question, edits or approves it, and only 
 
 If E1 fails, D1 does not start: we write prompt-v2 from the run-2 failures and D1 moves to Sprint 4.
 
+Walk 20.12, 21:24–21:32 (BS): patient on phone, doctor on laptop, live site. Blood pressure question: draft in 5 s, flag NEEDS VISIT, sent as drafted at 21:25, patient saw it at 21:25. Second blood pressure question: draft in 4 s, flag NEEDS VISIT, edited before Send at 21:30, patient saw only the edited text at 21:30. Visit question: draft in 2 s, flag NEEDS VISIT, "Write my own", the doctor's own text sent at 21:32, patient saw it at 21:32. No "FLAG:" line reached the patient.
+
 ### R1 · Bring patients back, and watch for requests · owner GP · reviewer LM · 2 h
 
 No real question has arrived since 09.12 and no patient has sent a second one, so nobody will reach the new step unless they come back. Once B1 and B2 are live, each teammate sends the patients whose links they set up one message: they can ask their doctor again on the same link, and if the answer says to come in, they can ask for a visit there. Until there is a notification, the teammate who set up a patient's link opens the doctor's link at 10:00 and 18:00 each day, so a visit request never waits more than a day. Done when every field-week patient (Patient-1 to 3 and 5 to 9) has had the message, with the day noted here, and Doctor-2 has been asked once whether she opened the Visits tab and whether it told her anything her clinic's schedule did not, with her words noted here.
