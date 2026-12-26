@@ -10,7 +10,7 @@
 | Live product | [MediBook, live (Vercel)](https://product-development-project.vercel.app/) |
 | Analytics dashboard (PostHog) | [MediBook north star — public dashboard](https://eu.posthog.com/shared/wVkOOfkt-AVqHEnKUs6w1O7gshNQpg) |
 | 12-month model | [MediBook – 12-month model (Google Sheets)](https://docs.google.com/spreadsheets/d/1KINtRQP87zUaaqwBVE9z4VHJJ8IFwfEoIdiOtdU8SI0/edit?usp=sharing) |
-| Pitch deck | coming Week 13 |
+| Pitch deck | [Pitch deck v1 (Google Slides)](https://docs.google.com/presentation/d/1Hpeg2viEa0sCK_5VfJjvU4K0i5uFVMbK/edit?usp=sharing) · [PDF](05-fundraising/pitch-deck-v1.pdf) |
 | One-pager | coming Week 15 |
 
 See DECISIONS.md for every product decision and the evidence behind it.
